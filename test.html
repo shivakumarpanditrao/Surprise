@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e0262c;--ink:#14183a;--gold:#f7c52b;--paper:#fff4d1;--white:#fffdf6;
+  --display:'Bangers','Impact',sans-serif;--body:'Barlow','Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);line-height:1.55;font-size:1.1rem;background:var(--paper);
+  background-image:radial-gradient(rgba(224,38,44,.18) 1.5px,transparent 1.6px);background-size:18px 18px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:1}
+h2{font-size:2.4rem;margin-bottom:22px;color:var(--red);text-shadow:3px 3px 0 var(--ink)}
+.panel{background:var(--white);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px 28px}
+section{padding:54px 0}
+
+/* Hero */
+.hero{background:var(--red);border-bottom:6px solid var(--ink);padding:56px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.10) 0 6deg,transparent 6deg 15deg)}
+.hero .wrap{position:relative;text-align:center}
+.issue{display:inline-block;background:var(--gold);border:3px solid var(--ink);padding:4px 14px;font-weight:700;margin-bottom:18px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(3.4rem,13vw,8rem);color:var(--white);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+.hero h1 span{display:block;color:var(--gold)}
+.hero h1 span::after{content:"!"}
+.tag{margin-top:22px;font-size:1.25rem;font-weight:600;color:var(--white);text-shadow:2px 2px 0 var(--ink)}
+.burst{position:absolute;width:150px;height:150px;z-index:1}
+.burst.l{left:2%;top:18%;transform:rotate(-14deg)}
+.burst.r{right:2%;bottom:6%;transform:rotate(12deg)}
+.burst text{font-family:var(--display);font-size:34px;fill:var(--ink)}
+@media(max-width:700px){.burst{width:90px;height:90px}.burst text{font-size:38px}}
+
+/* Photos */
+.photos{display:grid;align-items:start;gap:30px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure{background:var(--white);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:12px 12px 16px}
+figure:nth-child(1){transform:rotate(-1.5deg)}
+figure:nth-child(2){transform:rotate(1.5deg)}
+.slot{border:3px solid var(--ink);background:var(--paper);overflow:hidden;display:block}
+.slot img{display:block;width:100%;height:auto}
+.slot img + span{display:none}
+.slot span{display:block;padding:70px 16px;text-align:center;font-weight:600}
+figcaption{font-family:var(--display);font-size:1.6rem;letter-spacing:.04em;margin-top:12px;text-align:center}
+
+/* Speech bubble */
+.bubble{position:relative;background:var(--white);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+  border-radius:28px;padding:30px 34px;font-size:1.2rem}
+.bubble::after{content:"";position:absolute;left:60px;bottom:-34px;width:36px;height:34px;background:var(--ink);
+  clip-path:polygon(0 0,100% 0,0 100%)}
+.bubble::before{content:"";position:absolute;left:66px;bottom:-24px;width:24px;height:26px;background:var(--white);
+  clip-path:polygon(0 0,100% 0,0 100%);z-index:1}
+.bubble p{margin-bottom:12px}
+.bubble p:last-child{margin-bottom:0}
+.bubble .sign{font-family:var(--display);font-size:1.8rem;color:var(--red);margin-top:14px}
+
+/* Gift */
+.giftwrap{text-align:center;background:var(--ink);color:var(--white);box-shadow:8px 8px 0 var(--red)}
+.giftwrap h2{color:var(--gold);text-shadow:3px 3px 0 var(--red)}
+.giftwrap .doom{font-family:var(--display);font-size:clamp(2.2rem,8vw,3.6rem);letter-spacing:.06em;line-height:1;color:var(--white);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red);margin:-6px 0 18px}
+#gift{background:none;border:0;cursor:pointer;display:block;margin:10px auto 6px;width:min(300px,80%);padding:0}
+#gift:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
+#gift svg{width:100%;height:auto;overflow:visible}
+#lid{transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .7s;transform-origin:150px 90px}
+#gift:not(.open):hover #lid{transform:translateY(-8px) rotate(-2deg)}
+#gift:not(.open){animation:wobble 2.4s ease-in-out infinite}
+#gift.open #lid{transform:translate(70px,-120px) rotate(24deg);opacity:0}
+@keyframes wobble{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}94%{transform:rotate(3deg)}98%{transform:rotate(-2deg)}}
+.hint{font-weight:600;opacity:.85}
+#reveal{display:none;margin-top:18px}
+#reveal.on{display:block;animation:pop .4s ease-out}
+#reveal p{font-size:1.2rem;margin-bottom:14px}
+#reveal .clickhere{font-family:var(--display);font-size:2rem;letter-spacing:.05em;color:var(--gold);margin-bottom:10px}
+.btn{font-family:var(--display);font-size:1.9rem;letter-spacing:.04em;background:var(--gold);color:var(--ink);
+  border:4px solid var(--white);padding:10px 28px;box-shadow:5px 5px 0 var(--red);text-decoration:none;display:inline-block;transition:transform .08s}
+#reveal .enjoy{font-family:var(--display);font-size:1.8rem;letter-spacing:.04em;color:var(--gold);margin:22px 0 0}
+.btn small{display:block;font-family:var(--body);font-weight:700;font-size:.9rem;letter-spacing:.02em;margin-top:2px}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+footer{background:var(--ink);color:var(--white);text-align:center;padding:30px 20px;font-family:var(--display);font-size:1.5rem;letter-spacing:.05em;border-top:6px solid var(--red)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+/* Stickers */
+.wrap{position:relative}
+.sticker{position:absolute;width:96px;height:96px;z-index:2;filter:drop-shadow(3px 4px 0 rgba(20,24,58,.55));pointer-events:none}
+.sticker.wide{width:170px;height:60px}
+.sticker.s1{top:-26px;right:-8px;transform:rotate(14deg)}
+.sticker.s2{bottom:-30px;left:-6px;transform:rotate(-12deg)}
+.sticker.s3{top:-30px;right:6px;transform:rotate(-10deg)}
+.sticker.s4{bottom:-34px;right:10px;transform:rotate(10deg)}
+.sticker.s5{top:-34px;left:0;transform:rotate(-6deg)}
+.sticker.s6{top:-28px;right:0;transform:rotate(8deg)}
+@media(max-width:700px){.sticker{width:64px;height:64px}.sticker.wide{width:120px;height:42px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="s-star" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fffdf6"/><circle cx="50" cy="50" r="38" fill="#e0262c"/><circle cx="50" cy="50" r="27" fill="#f7c52b" stroke="#14183a" stroke-width="3"/><polygon fill="#14183a" points="50,28 56,44 73,44 59,54 64,71 50,61 36,71 41,54 27,44 44,44"/></symbol>
+<symbol id="s-hammer" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fffdf6"/><g transform="rotate(-35 50 50)"><rect x="46" y="38" width="8" height="46" rx="3" fill="#f7c52b" stroke="#14183a" stroke-width="3"/><rect x="22" y="20" width="56" height="26" rx="5" fill="#8a93b8" stroke="#14183a" stroke-width="4"/></g></symbol>
+<symbol id="s-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#14183a" stroke="#fffdf6" stroke-width="6"/><circle cx="50" cy="50" r="32" fill="none" stroke="#f7c52b" stroke-width="7"/><circle cx="50" cy="50" r="18" fill="#fffdf6"/><circle cx="50" cy="50" r="9" fill="#f7c52b"/></symbol>
+<symbol id="s-mask" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fffdf6"/><path d="M12 42 Q50 22 88 42 Q86 70 66 68 Q50 56 34 68 Q14 70 12 42Z" fill="#e0262c" stroke="#14183a" stroke-width="4"/><path d="M26 47 L42 50 L40 58 L26 54Z M74 47 L58 50 L60 58 L74 54Z" fill="#fffdf6" stroke="#14183a" stroke-width="2"/></symbol>
+<symbol id="s-bolt" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#14183a" stroke="#fffdf6" stroke-width="6"/><polygon points="56,10 28,54 46,54 40,90 72,42 53,42" fill="#f7c52b" stroke="#fffdf6" stroke-width="3"/></symbol>
+<symbol id="s-assemble" viewBox="0 0 200 70"><rect x="4" y="6" width="192" height="58" rx="10" fill="#e0262c" stroke="#fffdf6" stroke-width="6"/><text x="100" y="47" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="38" letter-spacing="2" fill="#fffdf6" stroke="#14183a" stroke-width="2" paint-order="stroke">ASSEMBLE!</text></symbol>
+</defs></svg>
+
+<header class="hero">
+  <svg class="burst l" viewBox="0 0 200 200" aria-hidden="true"><polygon fill="#f7c52b" stroke="#14183a" stroke-width="6" points="100,5 122,60 180,40 150,92 198,120 138,134 142,196 100,155 58,196 62,134 2,120 50,92 20,40 78,60"/><text x="100" y="116" text-anchor="middle">POW!</text></svg>
+  <svg class="burst r" viewBox="0 0 200 200" aria-hidden="true"><polygon fill="#fffdf6" stroke="#14183a" stroke-width="6" points="100,5 122,60 180,40 150,92 198,120 138,134 142,196 100,155 58,196 62,134 2,120 50,92 20,40 78,60"/><text x="100" y="116" text-anchor="middle">WOW!</text></svg>
+  <div class="wrap">
+    <div class="issue" id="issue"></div>
+    <h1>Happy Birthday<span id="heroName"></span></h1>
+    <p class="tag" id="tagline"></p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <svg class="sticker s1" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star"/></svg>
+      <svg class="sticker s2" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-hammer"/></svg>
+      <h2>Hero gallery</h2>
+      <div class="photos">
+        <figure>
+          <div class="slot" id="slot1">
+            <img src="IMG_20150720_143032 - Copy - Copy.jpg" alt="" onerror="this.remove()">
+            <span>Add his photo here:<br>photos/friend.jpg</span>
+          </div>
+          <figcaption id="cap1"></figcaption>
+        </figure>
+        <figure>
+          <div class="slot" id="slot2">
+            <img src="SDC12542 - Copy.JPG" alt="" onerror="this.remove()">
+            <span>Add your photo together here:<br>photos/together.jpg</span>
+          </div>
+          <figcaption id="cap2"></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <svg class="sticker s3" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-mask"/></svg>
+      <svg class="sticker s4" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-bolt"/></svg>
+      <h2>A few words for you</h2>
+      <div class="bubble" id="speech"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="panel giftwrap">
+        <svg class="sticker s5 wide" viewBox="0 0 200 70" aria-hidden="true"><use href="#s-assemble"/></svg>
+      <svg class="sticker s6" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-ring"/></svg>
+      <h2>One more thing...</h2>
+        <p class="doom">GOD EMPEROR DOOM</p>
+        <button id="gift" aria-label="Open the gift" aria-expanded="false" aria-controls="reveal">
+          <svg viewBox="0 0 300 280" aria-hidden="true">
+            <rect x="40" y="100" width="220" height="160" fill="#e0262c" stroke="#fffdf6" stroke-width="6"/>
+            <rect x="135" y="100" width="30" height="160" fill="#f7c52b" stroke="#fffdf6" stroke-width="4"/>
+            <g id="lid">
+              <rect x="25" y="62" width="250" height="42" fill="#e0262c" stroke="#fffdf6" stroke-width="6"/>
+              <rect x="135" y="62" width="30" height="42" fill="#f7c52b" stroke="#fffdf6" stroke-width="4"/>
+              <path d="M150 62 C95 5 60 40 110 62 Z" fill="#f7c52b" stroke="#fffdf6" stroke-width="5"/>
+              <path d="M150 62 C205 5 240 40 190 62 Z" fill="#f7c52b" stroke="#fffdf6" stroke-width="5"/>
+              <circle cx="150" cy="62" r="13" fill="#f7c52b" stroke="#fffdf6" stroke-width="5"/>
+            </g>
+          </svg>
+        </button>
+        <p class="hint" id="hint">Tap the gift to unwrap it</p>
+        <div id="reveal">
+          <p id="revealText"></p>
+          <p class="clickhere">Click here &#128071;</p>
+          <a class="btn" id="driveLink" target="_blank" rel="noopener noreferrer">Secret Wars<small>and other comics</small></a>
+          <p class="enjoy">Hope you enjoy your birthday!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+/* ====== EDIT THIS PART ====== */
+const CONFIG = {
+  name: "SRIKAR",
+  from: "NISHITH",
+  age: 24,
+  tagline: "Another year, another level up.",
+  caption1: "The birthday hero",
+  caption2: "Best team-up ever",
+  speech: [
+    "Happy birthday, SRIKAR! Every team needs someone it can count on, and you have always been that person for me.",
+    "I hope this year brings you big wins, great people and zero villains. You deserve every good thing coming your way.",
+    "Thank you for the laughs, the memories and being you. Now go enjoy your day, you've earned it. Love you 3000!"
+  ],
+  revealText: "A special one for you",
+  driveLink: "https://drive.google.com/drive/folders/1Hk2dAHuNL6iBGP82xC27dQPKK2X8phIS?usp=drive_link"
+};
+/* ============================ */
+
+const $ = id => document.getElementById(id);
+document.title = "Happy Birthday, " + CONFIG.name + "!";
+$("heroName").textContent = CONFIG.name;
+$("issue").textContent = "Issue #" + CONFIG.age + " — Birthday Special";
+$("tagline").textContent = CONFIG.tagline;
+$("cap1").textContent = CONFIG.caption1;
+$("cap2").textContent = CONFIG.caption2;
+$("foot").textContent = "With love, " + CONFIG.from;
+$("revealText").textContent = CONFIG.revealText;
+$("driveLink").href = CONFIG.driveLink;
+
+CONFIG.speech.forEach(t => { const p = document.createElement("p"); p.textContent = t; $("speech").append(p); });
+const sign = document.createElement("p"); sign.className = "sign"; sign.textContent = "— " + CONFIG.from;
+$("speech").append(sign);
+
+/* Gift + confetti */
+$("gift").addEventListener("click", () => {
+  const g = $("gift");
+  if (g.classList.contains("open")) return;
+  g.classList.add("open");
+  g.setAttribute("aria-expanded", "true");
+  $("hint").style.display = "none";
+  boom(); setTimeout(boom, 350);
+  setTimeout(() => $("reveal").classList.add("on"), 500);
+});
+
+const cv = $("confetti"), cx = cv.getContext("2d");
+let bits = [], raf;
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", size); size();
+function boom(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const colors = ["#e0262c","#f7c52b","#14183a","#fffdf6"];
+  const r = $("gift").getBoundingClientRect();
+  for (let i = 0; i < 160; i++) bits.push({
+    x: r.left + r.width/2, y: r.top + r.height/3,
+    vx: (Math.random()-.5)*18, vy: -Math.random()*17-4,
+    s: Math.random()*8+4, r: Math.random()*6, c: colors[i%4], life: 170
+  });
+  cancelAnimationFrame(raf); tick();
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits = bits.filter(b => b.life-- > 0);
+  bits.forEach(b => {
+    b.x += b.vx; b.y += b.vy; b.vy += .35; b.r += .2;
+    cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r);
+    cx.fillStyle = b.c; cx.fillRect(-b.s/2,-b.s/2,b.s,b.s*.6); cx.restore();
+  });
+  if (bits.length) raf = requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height);
+}
+</script>
+</body>
+</html>
